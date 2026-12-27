@@ -1,5 +1,6 @@
 """Local JSON HTTP API. Run with python -B server.py."""
 import json
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 from agent import Agent
@@ -69,6 +70,7 @@ def make_handler(commerce, agent):
 
 if __name__ == "__main__":
     commerce = Commerce()
-    server = HTTPServer(("127.0.0.1", 8000), make_handler(commerce, Agent(commerce)))
-    print("Twiggy Commerce listening on http://127.0.0.1:8000", flush=True)
+    port = int(os.environ.get("PORT", 8000))
+    server = HTTPServer(("0.0.0.0", port), make_handler(commerce, Agent(commerce)))
+    print(f"Twiggy Commerce listening on http://0.0.0.0:{port}", flush=True)
     server.serve_forever()
