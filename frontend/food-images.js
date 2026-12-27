@@ -135,6 +135,25 @@ export function dishImage(name) {
   return { photo: dishPhotos[base] || null, group: dishGroups[base] || "thali" };
 }
 
+// The original seed predates meal categories. Classify its base dishes for browsing.
+const mealGroups = {
+  Breakfast: ["Aloo Paratha", "Idli Sambar", "Masala Dosa", "Medu Vada", "Mysore Masala Dosa", "Rava Upma"],
+  Snack: ["Bhel Puri", "Chilli Paneer", "Chicken Kathi Roll", "Chole Bhature", "Dabeli", "Medu Vada", "Pani Puri", "Pav Bhaji", "Sprouts Chaat", "Vada Pav", "Veg Manchurian"],
+  Dessert: ["Chocolate Brownie", "Fruit Custard", "Gulab Jamun", "Peanut Chikki", "Rasmalai"],
+};
+
+export function mealCategory(dish) {
+  if (dish.meal_category) return dish.meal_category;
+  const name = baseDishName(dish.name);
+  return Object.entries(mealGroups).find(([, names]) => names.includes(name))?.[0] || "Lunch";
+}
+
+export function mealCategories(dish) {
+  if (Array.isArray(dish.meal_categories)) return dish.meal_categories;
+  const category = mealCategory(dish);
+  return category === "Lunch" ? ["Lunch", "Dinner"] : [category];
+}
+
 export function restaurantPhoto(restaurant, restaurants) {
   const choices = restaurantPhotos[restaurant.cuisine] || [];
   if (!choices.length) return null;

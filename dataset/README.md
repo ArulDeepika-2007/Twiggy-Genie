@@ -12,6 +12,19 @@ India AI Open, Round 2, AI Engineer (Build). Seed your Twiggy Commerce API from 
 
 ## Notes
 
+The additional catalog entries use IDs starting at D3001. Their `cuisine`,
+`meal_category`, `description` and `image` fields support discovery. Prices
+and preparation times are demo values. An allergy-constrained order requires
+`allergen_data_complete: true`, `allergen_data_verified: true`, and a valid
+allergen list. Neither the legacy nor the new seed dishes have verified
+declarations. An empty list without both flags does not mean allergen-free.
+The numeric rating `-1` denotes an unrated dish. Actual ratings range from 0 to 5.
+
+`verified_locations.json` is a separate, initially empty array. Each entry
+requires `restaurant_id`, `lat`, `lng`, `source` and `verified_at`.
+Seed coordinates are unverified and are
+never used for the nearby discovery endpoint.
+
 - Keep the ids as they are: our automated tests use them (for example `get_menu` on R001 and `add_to_cart` with D0001).
 - Delivery ETA = `prep_minutes` + travel time from the restaurant's `lat`/`lng` to the user's address.
 - Restaurants with `is_open: false` must not take orders.

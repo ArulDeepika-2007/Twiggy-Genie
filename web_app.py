@@ -63,6 +63,8 @@ def create_app(commerce, agent):
         Route("/", home, methods=["GET"]),
         Route("/ui-config", ui_config, methods=["GET"]),
         Route("/restaurants", rest, methods=["GET"]),
+        Route("/restaurants/nearby", rest, methods=["POST"]),
+        Route("/locations/capabilities", rest, methods=["GET"]),
         Route("/restaurants/{restaurant_id}/menu", rest, methods=["GET"]),
         Route("/carts", rest, methods=["POST"]),
         Route("/carts/{cart_id}", rest, methods=["GET"]),

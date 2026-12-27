@@ -29,6 +29,36 @@ The frontend uses the same origin by default. To point it at another compatible 
 
 Cuisine photographs are illustrative. See `frontend/ASSET_CREDITS.md` for sources and licensing.
 
+## Catalog and location discovery
+
+Restaurant menus can be filtered by diet, meal category and cuisine. The
+expanded dishes are available through the existing REST and MCP menu tools.
+New prices and preparation times are demo values. Allergy-constrained orders
+require both `allergen_data_complete: true` and
+`allergen_data_verified: true` with a valid declared allergen list. Missing or
+unverified declarations are excluded, including the original seed records.
+No seed dishes currently have verified allergen declarations. Orders without
+allergy constraints continue to use the existing dietary rules.
+
+Menu ratings are numeric. A rating of `-1` means unrated, outside the normal
+0–5 rating range. Clients should display “Unrated” and exclude this sentinel
+from averages and rating comparisons. Existing rated dishes retain their values.
+
+The location dialog supports city browsing and an optional address held only
+in the current page. It does not geocode or validate delivery addresses.
+Browser location is requested only after an explicit click and only when
+verified restaurant locations are available. Coordinates are sent to the
+nearby endpoint for the request and are not stored by the application.
+Distance sorting uses straight-line distances from the separate verified
+registry. No verified locations are supplied, so the default experience is
+city-based browsing. See `dataset/README.md` for the registry format.
+
+`POST /restaurants/nearby` accepts `{"lat": ..., "lng": ...}` and an
+optional city. `GET /locations/capabilities` reports the verified count.
+Existing quote and agent ETA calculations remain demo estimates using the
+unverified seed coordinates and an assumed speed. They do not establish
+delivery availability or travel times.
+
 For an optional browser smoke test, install Playwright separately and run
 
 ```powershell
@@ -45,7 +75,7 @@ With Microsoft Edge installed, use `python -B browser_smoke.py --channel msedge`
 | --- | --- | --- |
 | GET | `/restaurants?city=Delhi` | List restaurants, optionally by city |
 | GET | `/restaurants/R001/menu` | Retrieve a menu |
-| POST | `/carts` | Create a cart with `{"profile":{"diet":"veg","allergens":["peanut"],"city":"Bengaluru"}}` |
+| POST | `/carts` | Create a cart with `{"profile":{"diet":"veg","city":"Bengaluru"}}` |
 | POST | `/carts/{id}/items` | Add `{"dish_id":"D0001","quantity":1}` |
 | POST | `/carts/{id}/remove` | Remove `{"dish_id":"D0001"}` |
 | GET | `/carts/{id}` | Read the cart |

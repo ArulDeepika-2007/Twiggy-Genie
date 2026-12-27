@@ -3,8 +3,11 @@ import json
 import math
 from pathlib import Path
 from uuid import uuid4
+from location_service import nearby_restaurants
 
 DATA = Path(__file__).resolve().parent / "dataset"
+KNOWN_ALLERGENS = {"peanut", "dairy", "gluten", "soy", "tree_nut", "egg", "shellfish"}
+UNRATED = -1
 
 
 class CommerceError(ValueError):
@@ -21,7 +24,6 @@ def normalize_profile(profile):
     result["diet"] = diet.strip().lower()
     aliases = {"peanuts": "peanut", "milk": "dairy", "eggs": "egg",
                "tree nut": "tree_nut", "tree nuts": "tree_nut", "tree-nut": "tree_nut"}
-    known = {"peanut", "dairy", "gluten", "soy", "tree_nut", "egg", "shellfish"}
     values = result.get("allergens", [])
     if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
         raise CommerceError("Allergens must be a list of names")
@@ -29,7 +31,7 @@ def normalize_profile(profile):
     for value in values:
         key = value.strip().lower()
         key = aliases.get(key, key)
-        if key not in known:
+        if key not in KNOWN_ALLERGENS:
             raise CommerceError("Unknown allergen: " + value)
         normalized.add(key)
     result["allergens"] = sorted(normalized)
@@ -59,6 +61,21 @@ def delivery_eta(restaurant, dishes, address):
     return {"prep_minutes": prep, "travel_minutes": travel, "eta_minutes": prep + travel}
 
 
+def verified_allergens(dish):
+    """A list alone, including an empty list, does not establish completeness."""
+    values = dish.get("allergens")
+    return (dish.get("allergen_data_complete") is True
+            and dish.get("allergen_data_verified") is True
+            and isinstance(values, list)
+            and all(isinstance(value, str) and value in KNOWN_ALLERGENS for value in values))
+
+
+def allergen_exclusion_reason(dish, profile):
+    if profile.get("allergens") and not verified_allergens(dish):
+        return "Dish allergen information is unknown or unverified"
+    return None
+
+
 def allowed(dish, profile):
     profile = normalize_profile(profile)
     diet = profile.get("diet", "nonveg")
@@ -70,7 +87,9 @@ def allowed(dish, profile):
         return False
     if diet == "egg" and dish["veg_type"] not in ("veg", "egg"):
         return False
-    return not set(dish["allergens"]).intersection(profile.get("allergens", []))
+    if allergen_exclusion_reason(dish, profile):
+        return False
+    return not set(dish.get("allergens", [])).intersection(profile["allergens"]) if profile["allergens"] else True
 
 
 class Commerce:
@@ -84,6 +103,11 @@ class Commerce:
         return [r for r in self.restaurants.values()
                 if (city is None or r["city"].lower() == city.lower())
                 and (cuisine is None or r["cuisine"].lower() == cuisine.lower())]
+
+    def nearby(self, lat, lng, city=None):
+        if city is not None and not isinstance(city, str):
+            raise CommerceError("City must be a string")
+        return nearby_restaurants(self.restaurants.values(), lat, lng, city)
 
     def get_menu(self, restaurant_id):
         if restaurant_id not in self.restaurants:
@@ -119,7 +143,8 @@ class Commerce:
         if cart["items"] and self.dishes[next(iter(cart["items"]))]["restaurant_id"] != restaurant["id"]:
             raise CommerceError("Use one restaurant per cart")
         if not allowed(dish, cart["profile"]):
-            raise CommerceError("Dish conflicts with dietary or allergen constraints")
+            raise CommerceError(allergen_exclusion_reason(dish, cart["profile"])
+                                or "Dish conflicts with dietary or allergen constraints")
         cart["items"][dish_id] = cart["items"].get(dish_id, 0) + quantity
         return self.summary(cart_id)
 
@@ -139,6 +164,7 @@ class Commerce:
         if address is not None and items:
             dishes = [self.dishes[i["dish_id"]] for i in items]
             result.update(delivery_eta(self.restaurants[dishes[0]["restaurant_id"]], dishes, address))
+            result["estimate_basis"] = "demo_seed_coordinates_and_assumed_speed"
         return result
 
     def place_order(self, cart_id, *, confirmed=False, address=None):
@@ -150,6 +176,9 @@ class Commerce:
             raise CommerceError("Cart is empty")
         for item in summary["items"]:
             dish = self.dishes[item["dish_id"]]
+            reason = allergen_exclusion_reason(dish, cart["profile"])
+            if reason:
+                raise CommerceError(reason)
             if not self.restaurants[dish["restaurant_id"]]["is_open"] or not allowed(dish, cart["profile"]):
                 raise CommerceError("Cart no longer meets order constraints")
         budget = cart["profile"].get("budget")

@@ -114,6 +114,32 @@ class MCPIntegrationTests(unittest.TestCase):
         with urlopen(self.base + "/ui-config", timeout=10) as response:
             self.assertIn("apiBaseUrl", json.load(response))
 
+    def test_expanded_menu_over_mcp_and_rest(self):
+        from urllib.request import urlopen
+
+        dish = next(d for d in self.commerce.dishes.values() if d.get("catalog_version") == 2
+                    and self.commerce.restaurants[d["restaurant_id"]]["is_open"])
+
+        async def exercise():
+            async with Client(self.base + "/mcp") as client:
+                tools = ToolSession(client)
+                await tools.discover()
+                menu = await tools.call("get_menu", restaurant_id=dish["restaurant_id"])
+                self.assertIn(dish["id"], {item["id"] for item in menu["menu"]})
+                cart = await tools.call("create_cart", profile={})
+                added = await tools.call("add_to_cart", cart_id=cart["cart_id"], dish_id=dish["id"])
+                order = await tools.call("place_order", cart_id=cart["cart_id"], confirmed=True)
+                self.assertEqual(added["total"], dish["price"])
+                self.assertEqual(order["total"], dish["price"])
+
+        asyncio.run(exercise())
+        with urlopen(self.base + "/restaurants/" + dish["restaurant_id"] + "/menu") as response:
+            self.assertIn(dish["id"], {item["id"] for item in json.load(response)})
+        city = self.commerce.restaurants[dish["restaurant_id"]]["city"]
+        proposal = self.agent.handle("I would like " + dish["name"], {"city": city})
+        self.assertEqual(proposal["action"], "confirm")
+        self.assertEqual(proposal["dish"], dish["name"])
+
 
 if __name__ == "__main__":
     unittest.main()

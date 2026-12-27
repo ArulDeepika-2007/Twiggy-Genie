@@ -50,3 +50,61 @@ Menu and restaurant imagery is illustrative of the named dish or cuisine, not a 
 | `veg-thali-coastal.webp` | Veg Thali (Coastal) | Ankur P | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg) |
 
 `hero.webp` is a resized WebP of the existing Unsplash hero photograph, used under the [Unsplash License](https://unsplash.com/license). [Original image](https://images.unsplash.com/photo-1589302168068-964664d93dc0). The original JPEG assets and their source links are retained in [ORIGINAL_ASSET_CREDITS.md](ORIGINAL_ASSET_CREDITS.md).
+
+
+## Expanded catalog photographs
+
+All images below were resized and converted to WebP. CC BY-SA adaptations retain the linked license. Photos illustrate dishes, not actual restaurant venues.
+
+| Local image | Dish | Photographer | License | Source |
+| --- | --- | --- | --- | --- |
+| `D3001.webp` | Plain Dosa | Vee Satayamas from Bangkok, Thailand | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg) |
+| `D3002.webp` | Uttapam | Ramesh NG | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Mini_Uttappam.jpg) |
+| `D3003.webp` | Pesarattu | Ryallabandi at en.wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Source](https://commons.wikimedia.org/wiki/File:Pesarattu.jpg) |
+| `D3004.webp` | Appam | VinPrasad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg) |
+| `D3005.webp` | Idiyappam with Egg Curry | Viewfinder18 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Idiyappam_with_Egg_Masala_Curry.jpg) |
+| `D3006.webp` | Tamarind Rice | KALX999 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Source](https://commons.wikimedia.org/wiki/File:Pulihara.JPG) |
+| `D3007.webp` | Rajma Masala | Gaurav Nemade | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Rajma_Masala_(32081557778).jpg) |
+| `D3008.webp` | Palak Paneer | Lopanayak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Palakpaneer_Rayagada_Odisha_0009.jpg) |
+| `D3009.webp` | Shahi Paneer | Om shankar singh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Shahi_panner.jpg) |
+| `D3010.webp` | Aloo Gobi | Sapanabehl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Aloo_Ghobi.jpg) |
+| `D3011.webp` | Tandoori Chicken | kspoddar | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Chickentandoori.jpg) |
+| `D3012.webp` | Chicken Tikka | Anil Sharma | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/delicious-chicken-tikka-on-black-skillet-30749024/) |
+| `D3013.webp` | Beef Seekh Kebab | Jess Lander from Culver City, CA, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Pakistani_Food_Beef_Kabobs.jpg) |
+| `D3014.webp` | Naan | snowpea&bokchoi | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg) |
+| `D3015.webp` | Triangle Paratha | Nithyasrm | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Triangle_paratha_(cropped).JPG) |
+| `D3016.webp` | Vegetable Spring Rolls | Donna Benjamin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Spring_Rolls_(3357696061).jpg) |
+| `D3017.webp` | Chicken Momos | Kushal Goyal | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Source](https://commons.wikimedia.org/wiki/File:Momo_nepal.jpg) |
+| `D3018.webp` | Hot and Sour Soup | BrokenSphere | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Source](https://commons.wikimedia.org/wiki/File:Ping_SJ_hot_%26_sour_soup.JPG) |
+| `D3019.webp` | Chilli Chicken | Vikramdewangan22889 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Chicken_Chilli.JPG) |
+| `D3020.webp` | Mapo Tofu | ZhengZhou | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg) |
+| `D3021.webp` | Samosa | Moheen Reeyad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg) |
+| `D3022.webp` | Ragda Patties | Maskaravivek | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Delicious_Ragda_Patties_.HEIC.jpg) |
+| `D3023.webp` | Sev Puri | Dheerajk88 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Sev_puri_with_sweet_curd.JPG) |
+| `D3024.webp` | Aloo Tikki | Raveesh Vyas from [Ahmedabad, Noida], India | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://commons.wikimedia.org/wiki/File:Aloo_Tikki_served_with_chutneys.jpg) |
+| `D3025.webp` | Baingan Bharta | rovingI | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/70522326@N00/753279896) |
+| `D3026.webp` | Fish Tikka | www.theedinburghblog.co.uk | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/15441925@N00/2674502183) |
+| `D3027.webp` | Tomato Beef Chow Mein | pointnshoot | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/18244673@N00/284501614) |
+| `D3028.webp` | Poha | rovingI | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/70522326@N00/305698269) |
+| `D3029.webp` | Dhokla | eekim | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/63669472@N00/2300757920) |
+| `D3030.webp` | Mirchi Bajji | balusss | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/56766281@N00/16164286908) |
+| `D3031.webp` | Black Filter Coffee | illustir | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/12505664@N00/10533616393) |
+| `D3032.webp` | Mango Lassi | joo0ey | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/37238219@N00/4142353694) |
+| `D3033.webp` | Falooda | bluesmoon | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://www.flickr.com/photos/57155801@N00/2055596784) |
+| `D3034.webp` | Rose Kulfi | woodenmask | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Source](https://www.flickr.com/photos/16533831@N03/5775595343) |
+| `D3035.webp` | Gajar Halwa | rovingI | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Source](https://www.flickr.com/photos/70522326@N00/1518381568) |
+| `D3036.webp` | Bread Pakora | Devendra Seth | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/french-toasts-with-sauces-14827666/) |
+| `D3037.webp` | Masala Chai | vishranthanadka7 | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/steaming-glass-of-indian-masala-chai-on-table-36326292/) |
+| `D3038.webp` | Rasgulla | Sanchari Nag | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/traditional-indian-rasgulla-in-a-pot-35921862/) |
+| `D3039.webp` | Rice Kheer | Deep Dasgupta | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/traditional-indian-kheer-in-ceramic-bowl-31109623/) |
+| `D3040.webp` | Paneer Tikka | Kunal Lakhotia | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/delicious-herb-crusted-paneer-tikka-on-plate-29173105/) |
+| `D3041.webp` | Chicken Manchurian | Milton Das | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/spicy-indian-chicken-manchurian-with-sauces-35071821/) |
+| `D3042.webp` | Chakli | Saveurs Secretes | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/chakli-snacks-on-brown-wooden-brown-tray-5992263/) |
+| `D3043.webp` | Coconut Ladoo | Apurva Singh | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/laddu-coconut-balls-on-a-plate-5084352/) |
+| `D3044.webp` | Rose Milk | Shafky Zubair | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/creamy-rose-milk-in-a-mason-jar-on-rustic-table-35680954/) |
+| `D3045.webp` | Vegetable Pulao | Milton Das | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/indian-veg-pulao-in-pressure-cooker-with-sides-35041645/) |
+| `D3046.webp` | Chicken Curry | Rahul Sonawane | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/delicious-homemade-indian-chicken-curry-35629938/) |
+| `D3047.webp` | Kerala Fish Curry | athul santhosh | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/delicious-indian-fish-curry-with-vegetables-35532834/) |
+| `D3048.webp` | Vegetable Pakora | Anil Sharma | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/delicious-indian-pakora-on-ceramic-plate-36870963/) |
+| `D3049.webp` | Indian Mithai Platter | Gaurav Kumar | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/besan-laddoo-and-barfi-18488312/) |
+| `D3050.webp` | Jalebi | sarayu P | [Pexels License](https://www.pexels.com/license/) | [Source](https://www.pexels.com/photo/sweet-jalebi-on-stainless-steel-bowl-14530314/) |

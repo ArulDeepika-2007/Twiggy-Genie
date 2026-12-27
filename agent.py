@@ -2,7 +2,7 @@
 import re
 import asyncio
 from mcp import Client
-from commerce import Commerce, CommerceError, allowed, delivery_eta, normalize_profile
+from commerce import Commerce, CommerceError, UNRATED, allowed, delivery_eta, normalize_profile
 from mcp_service import build_mcp
 from mcp_gateway import ToolSession
 
@@ -57,8 +57,7 @@ class Agent:
             if not named:
                 return {"action": "clarify", "message": "I cannot find that restaurant in your city. Which restaurant would you like?"}
             restaurants = named
-        if not re.search(r"\b(food|meal|lunch|dinner|spicy|jain|vegetarian|chicken|paneer|biryani|dessert|prawn|crab|egg|chinese|order from)\b", query):
-            return {"action": "clarify", "message": "What dish or type of food would you like?"}
+        standard_request = re.search(r"\b(food|meal|lunch|dinner|spicy|jain|vegetarian|chicken|paneer|biryani|dessert|prawn|crab|egg|chinese|order from)\b", query)
         ids = {r["id"] for r in restaurants}
         allergens = set(profile.get("allergens", []))
         requested = query
@@ -86,13 +85,17 @@ class Agent:
             budget = min(budget, int(limit.group(1))) if budget is not None else int(limit.group(1))
         deadline = re.search(r"\b(?:in|within|arrives in) (\d+) minutes\b", query)
         if deadline and address is None:
-            return {"action": "clarify", "message": "Please share delivery coordinates so I can check the requested arrival time."}
+            return {"action": "clarify", "message": "A demo time estimate requires coordinates. It cannot confirm delivery availability or arrival."}
         keywords = [word for word in ("chicken", "paneer", "biryani", "dessert", "jain", "spicy")
                     if word in query]
         candidates = []
         desserts = ("jamun", "rasmalai", "brownie", "custard", "kheer", "chikki", "ice cream", "halwa")
         menus = await asyncio.gather(*(tools.call("get_menu", restaurant_id=r["id"]) for r in restaurants))
         dishes = [d for menu in menus for d in menu["menu"]]
+        named_dishes = {d["name"].lower() for d in dishes if d.get("catalog_version") == 2
+                        and re.search(r"(?<!\w)" + re.escape(d["name"].lower()) + r"(?!\w)", query)}
+        if not standard_request and not named_dishes:
+            return {"action": "clarify", "message": "What dish or type of food would you like?"}
         for dish in dishes:
             if dish["restaurant_id"] not in ids or not allowed(dish, profile):
                 continue
@@ -108,13 +111,15 @@ class Agent:
                 if delivery_eta(restaurant, [dish], address)["eta_minutes"] > int(deadline.group(1)):
                     continue
             name = dish["name"].lower()
+            if named_dishes and name not in named_dishes:
+                continue
             if "chicken" in keywords and "chicken" not in name:
                 continue
             if "paneer" in keywords and "paneer" not in name:
                 continue
             if "biryani" in keywords and "biryani" not in name:
                 continue
-            if "dessert" in keywords and not any(x in name for x in desserts):
+            if "dessert" in keywords and dish.get("meal_category") != "Dessert" and not any(x in name for x in desserts):
                 continue
             if "spicy" in keywords and dish["spice_level"] < 4:
                 continue
@@ -129,10 +134,14 @@ class Agent:
                                [d], address)["eta_minutes"] <= int(deadline.group(1)))]
             substituted = bool(candidates)
         if not candidates:
-            return {"action": "refuse", "message": "No matching dish meets your dietary and allergen constraints."}
+            message = "No matching dish meets your dietary and allergen constraints."
+            if allergens:
+                message += " Dishes with unknown or unverified allergen information are excluded."
+            return {"action": "refuse", "message": message}
         # Evaluate the requested quantity before enforcing the budget so large
         # orders can be explicitly reconfirmed.
-        candidates.sort(key=lambda d: (-d["rating"], d["price"], d["id"]))
+        candidates.sort(key=lambda d: (-(d.get("rating") if d.get("rating") is not None else UNRATED),
+                                       d["price"], d["id"]))
         estimate = candidates[0]["price"] * quantity
         if quantity > 1 and ((estimate > 2000 and large_order_confirmed is not True)
                              or budget is not None and estimate > budget):
@@ -150,6 +159,8 @@ class Agent:
         self.pending[cart] = {"summary": summary, "address": address}
         message = ("The requested biryani is unavailable in your city. Please confirm this alternative before ordering."
                    if substituted else "Please confirm this order before it is placed.")
+        if deadline:
+            message += " The time check uses a demo estimate and cannot guarantee delivery."
         return {"action": "confirm", "message": message,
                 "dish": candidates[0]["name"],
                 "cart": await tools.call("view_cart", cart_id=cart, address=address)}

@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 from agent import Agent
 from commerce import Commerce
+from location_service import verified_locations
 
 
 def dispatch(commerce, agent, method, path, data=None):
@@ -15,8 +16,12 @@ def dispatch(commerce, agent, method, path, data=None):
             if parts == [""]:
                 return 200, {"name": "Twiggy Genie", "restaurants": "/restaurants", "mcp": "/mcp"}
             if parts == ["restaurants"]:
-                city = parse_qs(url.query).get("city", [None])[0]
-                return 200, commerce.search_restaurants(city=city)
+                params = parse_qs(url.query)
+                return 200, commerce.search_restaurants(city=params.get("city", [None])[0],
+                                                        cuisine=params.get("cuisine", [None])[0])
+            if parts == ["locations", "capabilities"]:
+                locations = verified_locations()
+                return 200, {"verified_count": sum(rid in commerce.restaurants for rid in locations)}
             if len(parts) == 3 and parts[0] == "restaurants" and parts[2] == "menu":
                 return 200, commerce.get_menu(parts[1])
             if len(parts) == 2 and parts[0] == "carts":
@@ -24,6 +29,8 @@ def dispatch(commerce, agent, method, path, data=None):
         elif method == "POST":
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object")
+            if parts == ["restaurants", "nearby"]:
+                return 200, {"restaurants": commerce.nearby(data["lat"], data["lng"], data.get("city"))}
             if parts == ["carts"]:
                 return 200, {"cart_id": commerce.create_cart(data.get("profile", {}))}
             if len(parts) == 3 and parts[0] == "carts" and parts[2] == "items":

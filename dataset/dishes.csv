@@ -1,4 +1,4 @@
-id,restaurant_id,name,veg_type,jain_friendly,spice_level,allergens,price,prep_minutes,rating
+id,restaurant_id,name,veg_type,jain_friendly,spice_level,allergens,price,prep_minutes,rating,catalog_version,cuisine,meal_category,meal_categories,description,image,allergen_data_complete
 D0001,R001,Mysore Masala Dosa,veg,False,4,,343,10,4.1
 D0002,R001,Chettinad Chicken,nonveg,False,4,,286,18,3.3
 D0003,R001,Rava Upma,veg,True,1,gluten;tree_nut,343,10,4.6
@@ -2999,3 +2999,53 @@ D2997,R120,Kung Pao Chicken (Regular),nonveg,False,5,peanut;soy,277,25,3.6
 D2998,R120,Schezwan Fried Rice (Regular),veg,False,5,soy,277,20,4.5
 D2999,R120,Schezwan Fried Rice (Special),veg,False,5,soy,231,20,4.2
 D3000,R120,Chilli Paneer (Special),veg,False,4,dairy;soy,184,12,4.4
+D3001,R002,Plain Dosa,veg,False,2,,110,15,-1,2,South Indian,Breakfast,Breakfast,"A thin, crisp rice and lentil crepe served with chutneys.",D3001,False
+D3002,R010,Uttapam,veg,False,2,,150,15,-1,2,South Indian,Breakfast,Breakfast,A thick fermented rice pancake topped with vegetables.,D3002,False
+D3003,R018,Pesarattu,veg,False,2,,160,15,-1,2,South Indian,Breakfast,Breakfast,A green gram crepe served with ginger chutney.,D3003,False
+D3004,R029,Appam,veg,False,2,,140,15,-1,2,South Indian,Breakfast,Breakfast,"Lacy rice pancakes with soft, fluffy centers.",D3004,False
+D3005,R034,Idiyappam with Egg Curry,egg,False,2,,210,15,-1,2,South Indian,Breakfast,Breakfast,Steamed rice string hoppers served with egg curry.,D3005,False
+D3006,R042,Tamarind Rice,veg,False,3,,180,15,-1,2,South Indian,Lunch,Lunch;Dinner,"Rice tossed with tamarind, curry leaves and toasted spices.",D3006,False
+D3007,R009,Rajma Masala,veg,False,3,,220,15,-1,2,North Indian,Lunch,Lunch;Dinner,Kidney beans simmered in a spiced tomato gravy.,D3007,False
+D3008,R017,Palak Paneer,veg,False,3,,260,15,-1,2,North Indian,Lunch,Lunch;Dinner,Paneer simmered in a spiced spinach gravy.,D3008,False
+D3009,R025,Shahi Paneer,veg,False,3,,290,15,-1,2,North Indian,Dinner,Lunch;Dinner,"Paneer in a rich, gently spiced creamy gravy.",D3009,False
+D3010,R033,Aloo Gobi,veg,False,3,,210,15,-1,2,North Indian,Dinner,Lunch;Dinner,Potatoes and cauliflower cooked with turmeric and cumin.,D3010,False
+D3011,R041,Tandoori Chicken,nonveg,False,3,,340,15,-1,2,North Indian,Dinner,Lunch;Dinner,Spiced chicken roasted in a hot tandoor.,D3011,False
+D3012,R043,Chicken Tikka,nonveg,False,2,,320,15,-1,2,North Indian,Snack,Snack,Boneless marinated chicken grilled with warming spices.,D3012,False
+D3013,R049,Beef Seekh Kebab,nonveg,False,2,,300,15,-1,2,North Indian,Snack,Snack,Seasoned minced beef shaped onto skewers and grilled.,D3013,False
+D3014,R073,Naan,veg,False,3,,90,15,-1,2,North Indian,Dinner,Lunch;Dinner,Soft tandoor-baked flatbread served warm.,D3014,False
+D3015,R081,Triangle Paratha,veg,False,2,,130,15,-1,2,North Indian,Breakfast,Breakfast,A layered whole-wheat flatbread cooked on a griddle.,D3015,False
+D3016,R003,Vegetable Spring Rolls,veg,False,2,,190,15,-1,2,Chinese,Snack,Snack,Crisp wrappers filled with stir-fried vegetables.,D3016,False
+D3017,R005,Chicken Momos,nonveg,False,2,,210,15,-1,2,Street Food,Snack,Snack,Steamed dumplings filled with seasoned chicken.,D3017,False
+D3018,R011,Hot and Sour Soup,egg,False,3,,180,15,-1,2,Chinese,Lunch,Lunch;Dinner,A tangy peppery soup with vegetables and ribbons of egg.,D3018,False
+D3019,R019,Chilli Chicken,nonveg,False,3,,310,15,-1,2,Chinese,Dinner,Lunch;Dinner,Chicken tossed with peppers and a hot chilli sauce.,D3019,False
+D3020,R027,Mapo Tofu,nonveg,False,3,,260,15,-1,2,Chinese,Dinner,Lunch;Dinner,Silken tofu simmered with minced meat and spicy bean sauce.,D3020,False
+D3021,R008,Samosa,veg,False,2,,80,15,-1,2,Street Food,Snack,Snack,Crisp pastry filled with spiced potatoes and peas.,D3021,False
+D3022,R021,Ragda Patties,veg,False,2,,170,15,-1,2,Street Food,Snack,Snack,Potato patties topped with warm white pea curry and chutneys.,D3022,False
+D3023,R037,Sev Puri,veg,False,2,,150,15,-1,2,Street Food,Snack,Snack,"Crisp puris topped with potato, chutneys and fine sev.",D3023,False
+D3024,R045,Aloo Tikki,veg,False,2,,130,15,-1,2,Street Food,Snack,Snack,Golden potato patties served with tangy chutneys.,D3024,False
+D3025,R089,Baingan Bharta,veg,False,3,,230,15,-1,2,North Indian,Dinner,Lunch;Dinner,"Roasted eggplant mashed with onion, tomato and spices.",D3025,False
+D3026,R015,Fish Tikka,nonveg,False,2,,350,15,-1,2,Seafood,Snack,Snack,Marinated fish pieces grilled with aromatic spices.,D3026,False
+D3027,R035,Tomato Beef Chow Mein,nonveg,False,3,,280,15,-1,2,Chinese,Lunch,Lunch;Dinner,Wok-tossed noodles with beef and tomato.,D3027,False
+D3028,R050,Poha,veg,False,2,,120,15,-1,2,Street Food,Breakfast,Breakfast,Flattened rice cooked with turmeric and a fragrant tempering.,D3028,False
+D3029,R053,Dhokla,veg,False,2,,120,15,-1,2,Street Food,Snack,Snack,Soft steamed savory cakes finished with a mustard seed tempering.,D3029,False
+D3030,R061,Mirchi Bajji,veg,False,2,,110,15,-1,2,Street Food,Snack,Snack,Large chillies coated in gram flour batter and fried.,D3030,False
+D3031,R058,Black Filter Coffee,veg,False,2,,70,5,-1,2,South Indian,Beverage,Beverage,Dark brewed coffee served without milk.,D3031,False
+D3032,R097,Mango Lassi,veg,False,2,,140,5,-1,2,North Indian,Beverage,Beverage,A chilled yogurt drink blended with mango.,D3032,False
+D3033,R007,Falooda,veg,False,2,,180,15,-1,2,Desserts,Dessert,Dessert,A chilled layered sweet drink with vermicelli and ice cream.,D3033,False
+D3034,R023,Rose Kulfi,veg,False,2,,150,15,-1,2,Desserts,Dessert,Dessert,A dense frozen milk dessert flavored with rose.,D3034,False
+D3035,R031,Gajar Halwa,veg,False,2,,170,15,-1,2,Desserts,Dessert,Dessert,Grated carrots slowly cooked with milk and ghee.,D3035,False
+D3036,R069,Bread Pakora,veg,False,2,,100,15,-1,2,Street Food,Snack,Snack,Bread filled with spiced potato and fried in gram flour batter.,D3036,False
+D3037,R105,Masala Chai,veg,False,2,,60,5,-1,2,North Indian,Beverage,Beverage,Black tea brewed with milk and aromatic spices.,D3037,False
+D3038,R047,Rasgulla,veg,False,2,,130,15,-1,2,Desserts,Dessert,Dessert,Soft chhena dumplings served in light sugar syrup.,D3038,False
+D3039,R055,Rice Kheer,veg,False,2,,160,15,-1,2,Desserts,Dessert,Dessert,Rice simmered in milk with cardamom until creamy.,D3039,False
+D3040,R113,Paneer Tikka,veg,False,2,,270,15,-1,2,North Indian,Snack,Snack,Paneer cubes marinated in spices and grilled.,D3040,False
+D3041,R051,Chicken Manchurian,nonveg,False,3,,300,15,-1,2,Chinese,Dinner,Lunch;Dinner,Chicken pieces tossed in a savory Indo-Chinese sauce.,D3041,False
+D3042,R077,Chakli,veg,False,2,,100,15,-1,2,Street Food,Snack,Snack,Crisp spirals made from seasoned rice flour dough.,D3042,False
+D3043,R063,Coconut Ladoo,veg,False,2,,140,15,-1,2,Desserts,Dessert,Dessert,Sweet coconut balls rolled and coated with shredded coconut.,D3043,False
+D3044,R064,Rose Milk,veg,False,2,,90,5,-1,2,South Indian,Beverage,Beverage,Chilled milk flavored with fragrant rose syrup.,D3044,False
+D3045,R065,Vegetable Pulao,veg,False,3,,210,15,-1,2,North Indian,Lunch,Lunch;Dinner,Fragrant rice cooked with mixed vegetables and whole spices.,D3045,False
+D3046,R078,Chicken Curry,nonveg,False,3,,290,15,-1,2,North Indian,Dinner,Lunch;Dinner,Chicken simmered in a spiced onion and tomato gravy.,D3046,False
+D3047,R016,Kerala Fish Curry,nonveg,False,3,,340,15,-1,2,Seafood,Dinner,Lunch;Dinner,Fish simmered in a tangy curry with spices and curry leaves.,D3047,False
+D3048,R093,Vegetable Pakora,veg,False,2,,110,15,-1,2,Street Food,Snack,Snack,Mixed vegetables fried in a seasoned gram flour batter.,D3048,False
+D3049,R079,Indian Mithai Platter,veg,False,2,,190,15,-1,2,Desserts,Dessert,Dessert,An assortment of Indian sweets including laddoo and barfi.,D3049,False
+D3050,R087,Jalebi,veg,False,2,,130,15,-1,2,Desserts,Dessert,Dessert,Crisp spirals soaked in fragrant sugar syrup.,D3050,False

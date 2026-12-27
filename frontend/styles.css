@@ -164,6 +164,21 @@ dialog::backdrop { background: #13291fc0; }
 .confirm-dialog { width: min(400px, calc(100% - 32px)); border-radius: 20px; padding: 24px; }
 .confirm-dialog h2 { font-size: 28px; }
 .confirm-dialog p, .checkout-note { margin-top: 9px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+.location-control { color: var(--ink); text-align: left; cursor: pointer; }
+.location-text span { font-size: 14px; font-weight: 700; }
+.location-dialog .secondary-button { margin-top: 14px; }
+.location-dialog form, .menu-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.location-dialog form { flex-direction: column; margin-top: 16px; }
+.location-dialog label, .menu-filters label { font-size: 13px; font-weight: 700; color: var(--ink); }
+.location-dialog input, .location-dialog select, .menu-filters select { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 10px; font: inherit; min-width: 0; }
+.menu-filters { margin: 16px 0; }
+.menu-filters label { display: flex; flex-direction: column; gap: 4px; }
+.location-dialog .primary-button { min-height: 44px; }
+@media (max-width: 620px) {
+  .location-text span { font-size: 12px; }
+  .menu-filters label { flex: 1 1 90px; }
+  .menu-filters select { width: 100%; }
+}
 .dialog-actions { display: flex; gap: 9px; margin-top: 20px; justify-content: flex-end; }
 .checkout-note { margin: 10px 0 16px; }
 .success-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #dbeedc; color: var(--green); margin-bottom: 14px; font-size: 26px; }
