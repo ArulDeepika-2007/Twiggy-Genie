@@ -1,6 +1,8 @@
 """Optional real-browser smoke test. Install Playwright separately to run it."""
 import argparse
+import json
 import os
+from pathlib import Path
 import socket
 import subprocess
 import sys
@@ -41,6 +43,28 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base, wait_until="networkidle")
             page.locator(".restaurant-card").first.wait_for()
+            dish_names = sorted({dish["name"] for dish in json.loads(Path("dataset/dishes.json").read_text(encoding="utf-8"))})
+            asset_names = [path.name for path in Path("frontend/assets").glob("*.jpg")]
+            page.evaluate("""async ({names, assets}) => {
+                const images = await import('/static/food-images.js');
+                const restaurants = await (await fetch('/restaurants')).json();
+                for (const name of names) {
+                    if (!images.dishGroups[images.baseDishName(name)]) throw Error('Unmapped dish: ' + name);
+                    const visual = images.dishImage(name);
+                    if (visual.photo && !assets.includes(visual.photo + '.jpg')) throw Error('Missing dish photo: ' + name);
+                }
+                if (new Set(Object.values(images.dishPhotos)).size !== Object.keys(images.dishPhotos).length)
+                    throw Error('A menu photo is assigned to unrelated dishes');
+                for (const restaurant of restaurants) {
+                    const photo = images.restaurantPhoto(restaurant);
+                    if (!photo || !assets.includes(photo + '.jpg')) throw Error('Missing restaurant photo: ' + restaurant.id);
+                }
+                await Promise.all(assets.map(async (asset) => {
+                    const image = new Image();
+                    image.src = '/static/assets/' + asset;
+                    await image.decode();
+                }));
+            }""", {"names": dish_names, "assets": asset_names})
             page.locator("#search-input").fill("no-such-kitchen")
             page.locator("#search-form button").click()
             page.get_by_text("No restaurants found", exact=True).wait_for()

@@ -1,3 +1,5 @@
+import { dishImage, illustration, restaurantPhoto } from "./food-images.js";
+
 const $ = (selector) => document.querySelector(selector);
 const icons = {
   pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -21,21 +23,12 @@ const cuisines = [
   ["Biryani", "biryani"], ["Chinese", "chinese"], ["Street Food", "street-food"],
   ["Seafood", "seafood"], ["Healthy", "healthy"], ["Desserts", "desserts"],
 ];
-const cuisineImage = Object.fromEntries(cuisines);
-const photo = (name) => "/static/assets/" + (name || "hero") + ".jpg";
-function dishImage(name, cuisine) {
-  const n = name.toLowerCase();
-  if (/biryani/.test(n)) return "biryani";
-  if (/dosa|idli|vada|upma|sambar|uttapam/.test(n)) return "south-indian";
-  if (/prawn|fish|crab|seafood/.test(n)) return "seafood";
-  if (/noodle|manchurian|kung pao|schezwan|hakka/.test(n)) return "chinese";
-  if (/rice|pulao/.test(n)) return "rice";
-  if (/jamun|rasmalai|brownie|custard|halwa|kheer|chikki/.test(n)) return "desserts";
-  if (/salad|quinoa|sprouts|bowl/.test(n)) return "healthy";
-  if (/tikka|kebab|paneer/.test(n)) return "north-indian";
-  if (/curry|masala|dal|butter/.test(n)) return "curry";
-  if (/chaat|pav|samosa|roll|dabeli/.test(n)) return "street-food";
-  return cuisineImage[cuisine] || "thali";
+const photo = (name) => "/static/assets/" + name + ".jpg";
+function dishVisual(dish) {
+  const visual = dishImage(dish.name);
+  return visual.photo
+    ? '<img loading="lazy" src="' + photo(visual.photo) + '" alt="">'
+    : illustration(visual.group);
 }
 let apiBase = "";
 let restaurants = [];
@@ -77,21 +70,6 @@ function toast(message) {
 function stateBox(title, message, action = "") {
   return '<div class="state-box"><strong>' + esc(title) + '</strong><span>' + esc(message) + '</span>' + action + '</div>';
 }
-function restaurantPhoto(r) {
-  const variants = {
-    "North Indian": ["north-indian", "curry", "curry-alt", "feast"],
-    "South Indian": ["south-indian"],
-    "Biryani": ["biryani", "hero"],
-    "Chinese": ["chinese", "rice"],
-    "Street Food": ["street-food", "street-alt"],
-    "Seafood": ["seafood", "seafood-alt"],
-    "Healthy": ["healthy"],
-    "Desserts": ["desserts", "dessert-alt", "dessert-ice"],
-  };
-  const choices = variants[r.cuisine] || [cuisineImage[r.cuisine] || "thali"];
-  const number = Number(r.id.replace(/\D/g, "")) || 0;
-  return choices[(number + Math.floor(number / 6)) % choices.length];
-}
 function renderCategories() {
   $("#categories").innerHTML = cuisines.map(([name, image]) =>
     '<button type="button" class="category-button" data-category="' + esc(name) + '" aria-pressed="' + (category === name) + '">' +
@@ -113,7 +91,7 @@ function renderRestaurants() {
   } else {
     results.innerHTML = '<div class="restaurant-grid">' + list.slice(0, limit).map((r) =>
       '<article class="restaurant-card"><a class="card-link" href="#/restaurant/' + encodeURIComponent(r.id) + '">' +
-      '<div class="card-photo"><img src="' + photo(restaurantPhoto(r)) + '" alt="" loading="lazy">' +
+      '<div class="card-photo">' + (restaurantPhoto(r) ? '<img src="' + photo(restaurantPhoto(r)) + '" alt="" loading="lazy">' : illustration("thali")) +
       '<span class="photo-label">' + esc(r.cuisine) + '</span><span class="rating-pill">' + icon("star") + esc(r.rating.toFixed(1)) + '</span></div>' +
       '<div class="card-body"><h3>' + esc(r.name) + '</h3><div class="card-meta">' + icon("pin") + esc(r.city) +
       ' <span>·</span> Price band ' + esc(r.price_band) + '</div><div class="card-footer"><span class="availability ' +
@@ -151,13 +129,13 @@ async function getMenu(id) {
 function renderMenu(r, menu) {
   const content = $("#menu-content");
   content.innerHTML =
-    '<div class="menu-banner"><img src="' + photo(restaurantPhoto(r)) + '" alt="">' +
+    '<div class="menu-banner">' + (restaurantPhoto(r) ? '<img src="' + photo(restaurantPhoto(r)) + '" alt="">' : '') +
     '<div class="menu-header"><div class="eyebrow">' + esc(r.cuisine) + ' · ' + esc(r.city) + '</div><h2>' + esc(r.name) + '</h2>' +
     '<p>' + esc(r.rating.toFixed(1)) + ' / 5 · ' + (r.is_open ? "Open now" : "Closed") + ' · Hours ' + esc(r.open_hours) + '</p></div></div>' +
     '<div class="section-heading" style="margin-top:27px"><div><div class="eyebrow section-kicker">THE KITCHEN</div><h2>Menu</h2>' +
-    '<p class="section-note">' + menu.length + ' dishes · Photos are illustrative</p></div></div>' +
+    '<p class="section-note">' + menu.length + ' dishes · Photos and illustrations are representative</p></div></div>' +
     (menu.length ? '<div class="menu-grid">' + menu.map((d) =>
-      '<article class="menu-item"><div class="menu-photo"><img loading="lazy" src="' + photo(dishImage(d.name, r.cuisine)) + '" alt=""></div>' +
+      '<article class="menu-item"><div class="menu-photo">' + dishVisual(d) + '</div>' +
       '<div class="menu-details"><h3>' + esc(d.name) + '</h3><p>' + esc(d.veg_type === "nonveg" ? "Non-veg" : d.veg_type === "egg" ? "Egg" : "Vegetarian") +
       ' · ' + icon("clock") + ' ' + esc(d.prep_minutes) + ' min · ' + esc(d.rating.toFixed(1)) + ' ★</p><div class="menu-price">' + money(d.price) + '</div></div>' +
       '<button class="add-button" data-add="' + esc(d.id) + '"' + (r.is_open ? "" : " disabled") + '>' + (r.is_open ? "+ Add" : "Closed") + '</button></article>').join("") + '</div>' :
