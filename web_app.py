@@ -47,6 +47,7 @@ def create_app(commerce, agent):
         return JSONResponse(result, status_code=status)
 
     routes = [
+        Route("/", rest, methods=["GET"]),
         Route("/restaurants", rest, methods=["GET"]),
         Route("/restaurants/{restaurant_id}/menu", rest, methods=["GET"]),
         Route("/carts", rest, methods=["POST"]),

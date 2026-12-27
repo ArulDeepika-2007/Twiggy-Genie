@@ -12,6 +12,8 @@ def dispatch(commerce, agent, method, path, data=None):
     parts = url.path.strip("/").split("/")
     try:
         if method == "GET":
+            if parts == [""]:
+                return 200, {"name": "Twiggy Genie", "restaurants": "/restaurants", "mcp": "/mcp"}
             if parts == ["restaurants"]:
                 city = parse_qs(url.query).get("city", [None])[0]
                 return 200, commerce.search_restaurants(city=city)

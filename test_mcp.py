@@ -94,6 +94,7 @@ class MCPIntegrationTests(unittest.TestCase):
             with urlopen(req, timeout=10) as response:
                 self.assertEqual(response.status, 200)
                 return json.load(response)
+        self.assertEqual(request("/")["mcp"], "/mcp")
         self.assertEqual(len(request("/restaurants/R001/menu")), 25)
         cart = request("/carts", {"profile": {"diet": "veg"}})["cart_id"]
         added = request(f"/carts/{cart}/items", {"dish_id": "D0001", "quantity": 1})
