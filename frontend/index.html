@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Twiggy Genie — Food discovery</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#/" aria-label="Twiggy Genie home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M8 25h24M11 23a9 9 0 0 1 18 0M18 11h4M20 11v3M11 29h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m29 8 1.1 2.7L33 12l-2.9 1.2L29 16l-1.2-2.8L25 12l2.8-1.3L29 8Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">Twiggy <span>Genie</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#/">Discover</a>
+        <a href="#restaurants">Restaurants</a>
+      </nav>
+      <div class="header-actions">
+        <label class="location-control">
+          <span class="icon" data-icon="pin"></span>
+          <span class="location-text"><small>Deliver to</small><select id="city-select" aria-label="Delivery city"><option>Bengaluru</option></select></span>
+          <span class="icon chevron" data-icon="chevron"></span>
+        </label>
+        <button class="cart-trigger" id="open-cart" type="button"><span class="icon" data-icon="bag"></span><span class="cart-label">Cart</span><span class="cart-count" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="discover-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <div class="eyebrow hero-eyebrow"><span class="sparkle">✦</span> FOOD DISCOVERY</div>
+          <h1 id="hero-title">A good meal <em>starts here.</em></h1>
+          <p>Discover neighborhood kitchens and find your next favorite bite.</p>
+          <form class="search-form" id="search-form" role="search">
+            <span class="icon" data-icon="search"></span>
+            <input id="search-input" type="search" placeholder="Search restaurants or cuisines" aria-label="Search restaurants or cuisines" autocomplete="off">
+            <button type="submit">Search <span class="icon" data-icon="arrow"></span></button>
+          </form>
+        </div>
+        <div class="hero-art" aria-hidden="true"><img src="/static/assets/hero.jpg" alt="" fetchpriority="high"></div>
+        <div class="hero-art-ring" aria-hidden="true"></div>
+      </section>
+
+      <section class="category-section" aria-labelledby="category-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker">EXPLORE THE MENU</div><h2 id="category-title">Browse by cuisine</h2></div></div>
+        <div id="categories" class="category-strip" aria-label="Filter by cuisine"></div>
+      </section>
+
+      <section id="restaurants" class="restaurants-section" aria-labelledby="restaurant-title">
+        <div class="section-heading restaurant-heading">
+          <div><div class="eyebrow section-kicker">NEAR YOU</div><h2 id="restaurant-title">Restaurants</h2><p id="restaurant-count" class="section-note"></p></div>
+          <label class="sort-control"><span class="icon" data-icon="sort"></span><span class="sr-only">Sort restaurants</span>
+            <select id="sort-select"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>
+          </label>
+        </div>
+        <div id="restaurant-results" aria-live="polite"></div>
+        <div class="load-more-wrap"><button id="load-more" class="secondary-button" type="button" hidden>Show more restaurants <span class="icon" data-icon="chevron"></span></button></div>
+      </section>
+    </div>
+
+    <section id="menu-view" hidden aria-label="Restaurant menu">
+      <a class="back-link" href="#/"><span class="icon" data-icon="back"></span> All restaurants</a>
+      <div id="menu-content" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand">Twiggy Genie</span><span>Food discovery, made simple.</span></div></footer>
+
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+    <div class="drawer-header"><div><div class="eyebrow section-kicker">YOUR ORDER</div><h2 id="cart-title">Shopping cart</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Close cart"><span class="icon" data-icon="close"></span></button></div>
+    <div id="cart-content" class="drawer-content" aria-live="polite"></div>
+  </dialog>
+  <dialog id="switch-dialog" class="confirm-dialog" aria-labelledby="switch-title">
+    <h2 id="switch-title">Start a new cart?</h2>
+    <p>Your cart contains items from another restaurant. Adding this dish will replace the cart shown here.</p>
+    <div class="dialog-actions"><button id="cancel-switch" class="secondary-button" type="button">Keep cart</button><button id="confirm-switch" class="primary-button" type="button">Start new cart</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

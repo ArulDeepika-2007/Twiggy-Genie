@@ -101,6 +101,19 @@ class MCPIntegrationTests(unittest.TestCase):
         self.assertEqual(request(f"/carts/{cart}"), added)
         self.assertEqual(request("/orders", {"cart_id": cart, "confirmed": True})["status"], "placed")
 
+    def test_frontend_assets_and_config(self):
+        req = Request(self.base + "/", headers={"Accept": "text/html"})
+        with urlopen(req, timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("text/html", response.headers["Content-Type"])
+            self.assertIn(b"/static/app.js", response.read())
+        for path in ("/static/app.js", "/static/styles.css", "/static/assets/hero.jpg"):
+            with urlopen(self.base + path, timeout=10) as response:
+                self.assertEqual(response.status, 200)
+                self.assertTrue(response.read())
+        with urlopen(self.base + "/ui-config", timeout=10) as response:
+            self.assertIn("apiBaseUrl", json.load(response))
+
 
 if __name__ == "__main__":
     unittest.main()

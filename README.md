@@ -19,7 +19,25 @@ The official Python MCP SDK v2 serves Streamable HTTP at `/mcp` on the same serv
 
 The registered tools are `search_restaurants`, `get_menu`, `create_cart`, `add_to_cart`, `view_cart`, and `place_order`. Orders require `confirmed: true`.
 
-For Render, install dependencies with `pip install -r requirements.txt` and start with `python server.py`. The service reads `PORT`. The SDK defaults to accepting localhost requests, so public-host deployment configuration remains necessary. Verify MCP connectivity at the deployed URL before relying on the remote endpoint.
+For Render, install dependencies with `pip install -r requirements.txt` and start with `python server.py`. The service reads `PORT`. Verify MCP connectivity at the deployed URL after deployment.
+
+## Website
+
+Open `http://127.0.0.1:8000/` in a browser. The website is served by the same Starlette application as the REST API and MCP endpoint. It uses the existing cart and order APIs and requires an explicit checkout confirmation. Orders remain simulated and in memory.
+
+The frontend uses the same origin by default. To point it at another compatible backend, set `TWIGGY_API_BASE_URL` to that backend's base URL. A different origin must support browser requests from the website origin. No API keys are needed. Browser requests to `/` receive HTML, while requests accepting JSON receive the existing service information.
+
+Cuisine photographs are illustrative. See `frontend/ASSET_CREDITS.md` for sources and licensing.
+
+For an optional browser smoke test, install Playwright separately and run
+
+```powershell
+python -m pip install playwright
+python -m playwright install chromium
+python -B browser_smoke.py
+```
+
+With Microsoft Edge installed, use `python -B browser_smoke.py --channel msedge` instead of installing Chromium.
 
 ## API
 
