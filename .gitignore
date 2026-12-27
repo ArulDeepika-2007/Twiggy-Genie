@@ -16,6 +16,7 @@ dist/
 # Local environment and credentials
 .env
 .env.*
+!.env.example
 secrets/
 credentials/
 .secrets/
