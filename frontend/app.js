@@ -19,16 +19,16 @@ document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = '<
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const cuisines = [
-  ["All cuisines", ""], ["South Indian", "south-indian"], ["North Indian", "north-indian"],
-  ["Biryani", "biryani"], ["Chinese", "chinese"], ["Street Food", "street-food"],
-  ["Seafood", "seafood"], ["Healthy", "healthy"], ["Desserts", "desserts"],
+  ["All cuisines", ""], ["South Indian", "masala-dosa"], ["North Indian", "butter-chicken"],
+  ["Biryani", "hyderabadi-chicken-biryani"], ["Chinese", "veg-hakka-noodles"], ["Street Food", "pani-puri"],
+  ["Seafood", "fish-fry"], ["Healthy", "quinoa-salad"], ["Desserts", "rasmalai"],
 ];
-const photo = (name) => "/static/assets/" + name + ".jpg";
+const photo = (name) => "/static/assets/" + name + ".webp";
 function dishVisual(dish) {
   const visual = dishImage(dish.name);
   return visual.photo
     ? '<img loading="lazy" src="' + photo(visual.photo) + '" alt="">'
-    : illustration(visual.group);
+    : illustration(visual.group, dish.name);
 }
 let apiBase = "";
 let restaurants = [];
@@ -91,7 +91,7 @@ function renderRestaurants() {
   } else {
     results.innerHTML = '<div class="restaurant-grid">' + list.slice(0, limit).map((r) =>
       '<article class="restaurant-card"><a class="card-link" href="#/restaurant/' + encodeURIComponent(r.id) + '">' +
-      '<div class="card-photo">' + (restaurantPhoto(r) ? '<img src="' + photo(restaurantPhoto(r)) + '" alt="" loading="lazy">' : illustration("thali")) +
+      '<div class="card-photo">' + (restaurantPhoto(r, restaurants) ? '<img src="' + photo(restaurantPhoto(r, restaurants)) + '" alt="" loading="lazy">' : illustration("thali")) +
       '<span class="photo-label">' + esc(r.cuisine) + '</span><span class="rating-pill">' + icon("star") + esc(r.rating.toFixed(1)) + '</span></div>' +
       '<div class="card-body"><h3>' + esc(r.name) + '</h3><div class="card-meta">' + icon("pin") + esc(r.city) +
       ' <span>·</span> Price band ' + esc(r.price_band) + '</div><div class="card-footer"><span class="availability ' +
@@ -129,7 +129,7 @@ async function getMenu(id) {
 function renderMenu(r, menu) {
   const content = $("#menu-content");
   content.innerHTML =
-    '<div class="menu-banner">' + (restaurantPhoto(r) ? '<img src="' + photo(restaurantPhoto(r)) + '" alt="">' : '') +
+    '<div class="menu-banner">' + (restaurantPhoto(r, restaurants) ? '<img src="' + photo(restaurantPhoto(r, restaurants)) + '" alt="">' : '') +
     '<div class="menu-header"><div class="eyebrow">' + esc(r.cuisine) + ' · ' + esc(r.city) + '</div><h2>' + esc(r.name) + '</h2>' +
     '<p>' + esc(r.rating.toFixed(1)) + ' / 5 · ' + (r.is_open ? "Open now" : "Closed") + ' · Hours ' + esc(r.open_hours) + '</p></div></div>' +
     '<div class="section-heading" style="margin-top:27px"><div><div class="eyebrow section-kicker">THE KITCHEN</div><h2>Menu</h2>' +

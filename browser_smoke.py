@@ -43,21 +43,23 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base, wait_until="networkidle")
             page.locator(".restaurant-card").first.wait_for()
-            dish_names = sorted({dish["name"] for dish in json.loads(Path("dataset/dishes.json").read_text(encoding="utf-8"))})
-            asset_names = [path.name for path in Path("frontend/assets").glob("*.jpg")]
+            dishes = json.loads(Path("dataset/dishes.json").read_text(encoding="utf-8"))
+            dish_names = sorted({dish["name"] for dish in dishes})
+            asset_names = [path.name for path in Path("frontend/assets").glob("*.webp")]
+            assert len(asset_names) == 45, f"Expected 45 WebP assets, found {len(asset_names)}"
             page.evaluate("""async ({names, assets}) => {
                 const images = await import('/static/food-images.js');
                 const restaurants = await (await fetch('/restaurants')).json();
                 for (const name of names) {
                     if (!images.dishGroups[images.baseDishName(name)]) throw Error('Unmapped dish: ' + name);
                     const visual = images.dishImage(name);
-                    if (visual.photo && !assets.includes(visual.photo + '.jpg')) throw Error('Missing dish photo: ' + name);
+                    if (visual.photo && !assets.includes(visual.photo + '.webp')) throw Error('Missing dish photo: ' + name);
                 }
                 if (new Set(Object.values(images.dishPhotos)).size !== Object.keys(images.dishPhotos).length)
                     throw Error('A menu photo is assigned to unrelated dishes');
                 for (const restaurant of restaurants) {
-                    const photo = images.restaurantPhoto(restaurant);
-                    if (!photo || !assets.includes(photo + '.jpg')) throw Error('Missing restaurant photo: ' + restaurant.id);
+                    const photo = images.restaurantPhoto(restaurant, restaurants);
+                    if (!photo || !assets.includes(photo + '.webp')) throw Error('Missing restaurant photo: ' + restaurant.id);
                 }
                 await Promise.all(assets.map(async (asset) => {
                     const image = new Image();
@@ -65,6 +67,13 @@ def main():
                     await image.decode();
                 }));
             }""", {"names": dish_names, "assets": asset_names})
+            for name in ("Paneer Tikka Salad", "Sprouts Chaat"):
+                dish = next(item for item in dishes if item["name"] == name)
+                page.goto(base + "/#/restaurant/" + dish["restaurant_id"])
+                label = page.get_by_role("img", name="Illustration of " + name, exact=True).first
+                label.wait_for()
+                assert label.locator("small").text_content() == "Illustration"
+            page.goto(base, wait_until="networkidle")
             page.locator("#search-input").fill("no-such-kitchen")
             page.locator("#search-form button").click()
             page.get_by_text("No restaurants found", exact=True).wait_for()

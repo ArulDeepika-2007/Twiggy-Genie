@@ -1,25 +1,108 @@
-// Restaurant photos illustrate the cuisine. Dish photos are assigned separately
-// so a cuisine photo never silently becomes a photo of an unrelated dish.
+// Cuisine-specific restaurant photography and separately assigned menu photos.
 export const restaurantPhotos = {
-  "South Indian": ["south-indian"],
-  "North Indian": ["north-indian", "curry", "curry-alt", "feast", "thali"],
-  "Biryani": ["biryani", "hero"],
-  "Chinese": ["chinese", "rice"],
-  "Street Food": ["street-food", "street-alt"],
-  "Seafood": ["seafood", "seafood-alt"],
-  "Healthy": ["healthy"],
-  "Desserts": ["desserts", "dessert-alt", "dessert-ice"],
+  "South Indian": [
+    "masala-dosa",
+    "idli-sambar",
+    "mysore-masala-dosa",
+    "medu-vada",
+    "rava-upma",
+    "veg-thali-coastal"
+  ],
+  "North Indian": [
+    "butter-chicken",
+    "dal-makhani",
+    "kadai-paneer",
+    "paneer-butter-masala",
+    "rogan-josh",
+    "aloo-paratha",
+    "chole-bhature"
+  ],
+  "Biryani": [
+    "hyderabadi-chicken-biryani",
+    "mutton-biryani",
+    "egg-biryani",
+    "paneer-biryani",
+    "veg-dum-biryani"
+  ],
+  "Chinese": [
+    "veg-hakka-noodles",
+    "egg-fried-rice",
+    "schezwan-fried-rice",
+    "chilli-paneer",
+    "kung-pao-chicken",
+    "veg-manchurian"
+  ],
+  "Street Food": [
+    "pani-puri",
+    "bhel-puri",
+    "vada-pav",
+    "pav-bhaji",
+    "dabeli",
+    "chicken-kathi-roll"
+  ],
+  "Seafood": [
+    "fish-fry",
+    "prawn-curry",
+    "crab-masala"
+  ],
+  "Healthy": [
+    "quinoa-salad",
+    "grilled-chicken-bowl"
+  ],
+  "Desserts": [
+    "gulab-jamun",
+    "rasmalai",
+    "chocolate-brownie",
+    "fruit-custard",
+    "peanut-chikki"
+  ]
 };
 
-// These are illustrative close matches, not verified photographs of the menu
-// dishes. Keep a single assignment per dish and leave unmatched dishes unassigned.
 export const dishPhotos = {
-  "Hyderabadi Chicken Biryani": "biryani",
-  "Mutton Biryani": "hero",
-  "Butter Chicken": "curry-alt",
-  "Paneer Butter Masala": "thali",
-  "Rogan Josh": "feast",
-  "Egg Fried Rice": "rice",
+  "Aloo Paratha": "aloo-paratha",
+  "Chole Bhature": "chole-bhature",
+  "Idli Sambar": "idli-sambar",
+  "Masala Dosa": "masala-dosa",
+  "Medu Vada": "medu-vada",
+  "Mysore Masala Dosa": "mysore-masala-dosa",
+  "Rava Upma": "rava-upma",
+  "Egg Biryani": "egg-biryani",
+  "Jeera Rice": "jeera-rice",
+  "Lemon Rice": "lemon-rice",
+  "Millet Khichdi": "millet-khichdi",
+  "Paneer Biryani": "paneer-biryani",
+  "Veg Dum Biryani": "veg-dum-biryani",
+  "Veg Thali (Coastal)": "veg-thali-coastal",
+  "Chettinad Chicken": "chettinad-chicken",
+  "Dal Makhani": "dal-makhani",
+  "Kadai Paneer": "kadai-paneer",
+  "Grilled Chicken Bowl": "grilled-chicken-bowl",
+  "Crab Masala": "crab-masala",
+  "Fish Fry": "fish-fry",
+  "Prawn Curry": "prawn-curry",
+  "Chilli Paneer": "chilli-paneer",
+  "Kung Pao Chicken": "kung-pao-chicken",
+  "Schezwan Fried Rice": "schezwan-fried-rice",
+  "Veg Hakka Noodles": "veg-hakka-noodles",
+  "Veg Manchurian": "veg-manchurian",
+  "Bhel Puri": "bhel-puri",
+  "Chicken Kathi Roll": "chicken-kathi-roll",
+  "Dabeli": "dabeli",
+  "Pani Puri": "pani-puri",
+  "Pav Bhaji": "pav-bhaji",
+  "Vada Pav": "vada-pav",
+  "Quinoa Salad": "quinoa-salad",
+  "Chocolate Brownie": "chocolate-brownie",
+  "Fruit Custard": "fruit-custard",
+  "Gulab Jamun": "gulab-jamun",
+  "Peanut Chikki": "peanut-chikki",
+  "Rasmalai": "rasmalai",
+  "Hyderabadi Chicken Biryani": "hyderabadi-chicken-biryani",
+  "Mutton Biryani": "mutton-biryani",
+  "Butter Chicken": "butter-chicken",
+  "Paneer Butter Masala": "paneer-butter-masala",
+  "Rogan Josh": "rogan-josh",
+  "Egg Fried Rice": "egg-fried-rice"
 };
 
 // Each group also selects a distinct illustration for dishes without a photo.
@@ -52,14 +135,18 @@ export function dishImage(name) {
   return { photo: dishPhotos[base] || null, group: dishGroups[base] || "thali" };
 }
 
-export function restaurantPhoto(restaurant) {
+export function restaurantPhoto(restaurant, restaurants) {
   const choices = restaurantPhotos[restaurant.cuisine] || [];
   if (!choices.length) return null;
-  const number = Number(String(restaurant.id).replace(/\D/g, "")) || 0;
-  return choices[(number + Math.floor(number / 6)) % choices.length];
+  // Rotate through a cuisine's photos in stable ID order. Filtering or sorting
+  // the visible cards should not change their photos.
+  const peers = restaurants.filter((item) => item.cuisine === restaurant.cuisine)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const index = Math.max(0, peers.findIndex((item) => item.id === restaurant.id));
+  return choices[index % choices.length];
 }
 
-export function illustration(group) {
+export function illustration(group, name = "Food") {
   // Decorative line drawings make missing photos explicit without suggesting
   // that an unrelated stock photograph is the dish being ordered.
   const shapes = {
@@ -76,7 +163,8 @@ export function illustration(group) {
     sweet: '<path d="m23 54 29-19 26 15-28 19Zm0 0v14l27 15 28-19V50M50 69v14M32 59l18 10 20-13"/>',
     thali: '<circle cx="50" cy="53" r="32"/><circle cx="38" cy="42" r="10"/><circle cx="61" cy="41" r="9"/><circle cx="51" cy="64" r="12"/>',
   };
-  return '<span class="dish-illustration dish-' + (Object.hasOwn(shapes, group) ? group : "thali") + '" aria-hidden="true">' +
-    '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-    (shapes[group] || shapes.thali) + '</svg><small>Illustration</small></span>';
+  const label = String(name).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return '<span class="dish-illustration dish-' + (Object.hasOwn(shapes, group) ? group : "thali") + '" role="img" aria-label="Illustration of ' + label + '">' +
+    '<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+    (shapes[group] || shapes.thali) + '</svg><small aria-hidden="true">Illustration</small></span>';
 }

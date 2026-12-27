@@ -107,7 +107,7 @@ class MCPIntegrationTests(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertIn("text/html", response.headers["Content-Type"])
             self.assertIn(b"/static/app.js", response.read())
-        for path in ("/static/app.js", "/static/styles.css", "/static/assets/hero.jpg"):
+        for path in ("/static/app.js", "/static/styles.css", "/static/food-images.js", "/static/assets/hero.webp", "/static/credits.html"):
             with urlopen(self.base + path, timeout=10) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())

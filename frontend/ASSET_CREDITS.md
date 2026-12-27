@@ -1,24 +1,52 @@
-# Food photography
+# Food image credits
 
-Images are illustrative cuisine photography, not photographs of the listed restaurants or exact menu items. Sources are Unsplash image URLs, used under the [Unsplash License](https://unsplash.com/license).
+Menu and restaurant imagery is illustrative of the named dish or cuisine, not a photograph of the actual listed restaurant. Source descriptions identify the food; some preparations are regional variations. All photos below were resized and encoded as WebP. CSS may crop them for display. CC BY-SA images and their resized versions remain under the linked license. Pexels images are used under the Pexels License.
 
-| Local file | Source |
-| --- | --- |
-| hero.jpg | https://images.unsplash.com/photo-1589302168068-964664d93dc0 |
-| south-indian.jpg | https://images.unsplash.com/photo-1567337710282-00832b415979 |
-| north-indian.jpg | https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8 |
-| biryani.jpg | https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a |
-| chinese.jpg | https://images.unsplash.com/photo-1569718212165-3a8278d5f624 |
-| street-food.jpg | https://images.unsplash.com/photo-1601050690597-df0568f70950 |
-| seafood.jpg | https://images.unsplash.com/photo-1510130387422-82bed34b37e9 |
-| healthy.jpg | https://images.unsplash.com/photo-1546069901-ba9599a7e63c |
-| desserts.jpg | https://images.unsplash.com/photo-1565958011703-44f9829ba187 |
-| curry.jpg | https://images.unsplash.com/photo-1585937421612-70a008356fbe |
-| curry-alt.jpg | https://images.unsplash.com/photo-1603894584373-5ac82b2ae398 |
-| feast.jpg | https://images.unsplash.com/photo-1596797038530-2c107229654b |
-| rice.jpg | https://images.unsplash.com/photo-1512058564366-18510be2db19 |
-| thali.jpg | https://images.unsplash.com/photo-1631452180519-c014fe946bc7 |
-| dessert-alt.jpg | https://images.unsplash.com/photo-1578985545062-69928b1d9587 |
-| dessert-ice.jpg | https://images.unsplash.com/photo-1563805042-7684c019e1cb |
-| street-alt.jpg | https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7 |
-| seafood-alt.jpg | https://images.unsplash.com/photo-1559737558-2f5a35f4523b |
+| Local image | Subject | Photographer | License | Source |
+| --- | --- | --- | --- | --- |
+| `aloo-paratha.webp` | Aloo Paratha | Mahi Tatavarty | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%22Amazing_Aloo_Paratha_and_Lovely_Lassi%22.jpg) |
+| `bhel-puri.webp` | Bhel Puri | Honasagere | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bhel_Puri,_a_common_evening_snack.jpg) |
+| `butter-chicken.webp` | Butter Chicken | Yuvraj Singh 97 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg) |
+| `chettinad-chicken.webp` | Chettinad Chicken | M N Swarna | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chettinad_Chicken_Fry-Home-AndhraPradesh-005.jpg) |
+| `chicken-kathi-roll.webp` | Chicken Kathi Roll | Andy Mitchell from Glasgow, UK | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicken_Kathi_Roll_(5646735923).jpg) |
+| `chilli-paneer.webp` | Chilli Paneer | Arsonarfield | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chilli_Paneer.JPG) |
+| `chocolate-brownie.webp` | Chocolate Brownie | Valenzuela400 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chocolate_brownie_darkC.jpg) |
+| `chole-bhature.webp` | Chole Bhature | Aleemk72 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg) |
+| `crab-masala.webp` | Crab Masala | Sunshinegal10 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Crab_Masala_Curry.jpg) |
+| `dabeli.webp` | Dabeli | Yugaljoshi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dabeli-rajasthan-1.jpg) |
+| `dal-makhani.webp` | Dal Makhani | Miansari66 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dal_Makhani_(1).JPG) |
+| `egg-biryani.webp` | Egg Biryani | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:An_Egg_Biryani.jpg) |
+| `egg-fried-rice.webp` | Egg Fried Rice | ProjectManhattan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Egg_fried_rice.jpg) |
+| `fish-fry.webp` | Fish Fry | Radhika41 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fish_fry_Andhra_style.jpg) |
+| `fruit-custard.webp` | Fruit Custard | Shaili Sharma | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fruit_Custard_a_Navrati_special_dish_-_Gujarat_-_SHAILI_010.jpg) |
+| `grilled-chicken-bowl.webp` | Grilled Chicken Bowl | 毒島みるく | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charcoal-grilled_chicken_bowl_of_Sukiya.jpg) |
+| `gulab-jamun.webp` | Gulab Jamun | Premnath Thirumalaisamy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1_Gulab_Jamun_Mithai_Sweets_of_India.jpg) |
+| `hyderabadi-chicken-biryani.webp` | Hyderabadi Chicken Biryani | FoodPlate | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicken_Biryani_from_the_streets_of_Hyderabad.JPG) |
+| `idli-sambar.webp` | Idli Sambar | Sunilkumar.kopparapu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Idli_plate_with_sambar_and_coconut_chutney.jpg) |
+| `jeera-rice.webp` | Jeera Rice | JVRKPRASAD | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jeera_Rice_(only).jpg) |
+| `kadai-paneer.webp` | Kadai Paneer | Yummy O Yummy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kadai_Paneer_(15913018051).jpg) |
+| `kung-pao-chicken.webp` | Kung Pao Chicken | Anagoria | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016-08-14_Kung_Pao_Chicken_dish_in_Beijing_anagoria.jpg) |
+| `lemon-rice.webp` | Lemon Rice | Ganesh Gore | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lemon_Rice_in_Kerala.jpg) |
+| `masala-dosa.webp` | Masala Dosa | Bhavana Homecook | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Benne_Masala_Dosa.jpg) |
+| `medu-vada.webp` | Medu Vada | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aesthetic_Medu_Vadai.jpg) |
+| `millet-khichdi.webp` | Millet Khichdi | Medhi jyoti | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kodo_millet_khichdi.jpg) |
+| `mutton-biryani.webp` | Mutton Biryani | Subhrajyoti07 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_home_made_plate_of_mutton_biryani_served_with_chicken_kassa_cooked_in_the_bengali_style.jpg) |
+| `mysore-masala-dosa.webp` | Mysore Masala Dosa | Sunnya343 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg) |
+| `paneer-biryani.webp` | Paneer Biryani | Prabal Pratap Singh | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/photo/rice-with-meat-and-bowls-with-sauces-9609859/) |
+| `paneer-butter-masala.webp` | Paneer Butter Masala | Harish .P | [Pexels License](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/photo/creamy-dish-in-white-ceramic-plate-11188417/) |
+| `pani-puri.webp` | Pani Puri | SristiAwasthi21 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pani_Puri_(Gol_Gappa).jpg) |
+| `pav-bhaji.webp` | Pav Bhaji | Rupali Banarase | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bambayya_Pav_bhaji.jpg) |
+| `peanut-chikki.webp` | Peanut Chikki | Zeel Patel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peanut_Chikki.JPG) |
+| `prawn-curry.webp` | Prawn Curry | Andy Li | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:King_prawn_curry_-_Sunoso.jpg) |
+| `quinoa-salad.webp` | Quinoa Salad | Geoff Peters from Vancouver, BC, Canada | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5046605126).jpg) |
+| `rasmalai.webp` | Rasmalai | Vis M | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Angor_rasmalai_02.jpg) |
+| `rava-upma.webp` | Rava Upma | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg) |
+| `rogan-josh.webp` | Rogan Josh | Tushareats | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amma_ka_Rogan_Josh.jpg) |
+| `schezwan-fried-rice.webp` | Schezwan Fried Rice | Mahi Gajwani | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schewan_Rice-Diu-DSC004.jpg) |
+| `vada-pav.webp` | Vada Pav | Sharvarism | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Crunchy_Crispy_Vada_pav.jpg) |
+| `veg-dum-biryani.webp` | Veg Dum Biryani | Vis M | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Awadhi_Vegetable_Biryani_2.jpg) |
+| `veg-hakka-noodles.webp` | Veg Hakka Noodles | Aparna Balasubramanian | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hakka_Noodles.JPG) |
+| `veg-manchurian.webp` | Veg Manchurian | Mahato Rohit | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Manchurian.jpg) |
+| `veg-thali-coastal.webp` | Veg Thali (Coastal) | Ankur P | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg) |
+
+`hero.webp` is a resized WebP of the existing Unsplash hero photograph, used under the [Unsplash License](https://unsplash.com/license). [Original image](https://images.unsplash.com/photo-1589302168068-964664d93dc0). The original JPEG assets and their source links are retained in [ORIGINAL_ASSET_CREDITS.md](ORIGINAL_ASSET_CREDITS.md).

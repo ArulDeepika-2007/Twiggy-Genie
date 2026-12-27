@@ -1,34 +1,17 @@
 # Food image audit
 
-The 18 JPEGs are stock photography, not verified photographs of the listed restaurants or dishes. The restaurant cards and menu banners use cuisine-specific photo pools. Menu items use explicit base-dish assignments, ignoring the Regular, Special, Combo and Large suffixes. Unmatched dishes show labeled food illustrations instead of unrelated stock photos.
+The dataset contains 46 base dishes and 3,000 menu entries. Menu photos now use explicit base-dish assignments, with 44 distinct, licensed photographs. Regular, Special, Combo and Large variants share their base dish's photo. Paneer Tikka Salad and Sprouts Chaat retain labeled illustrations until suitable licensed photos are found.
 
-## Existing photographs
+## Review notes
 
-| Files | Visual comparison and use |
-| --- | --- |
-| `biryani.jpg`, `hero.jpg` | Similar overhead rice dishes. Used as illustrative biryani matches. |
-| `curry.jpg`, `curry-alt.jpg`, `feast.jpg`, `thali.jpg` | Similar orange or brown curries. Used for North Indian restaurant imagery and selected curry dishes. |
-| `north-indian.jpg` | Grilled pieces on a platter. Restaurant imagery only. |
-| `south-indian.jpg` | South Indian meal with breads and bowls. Restaurant imagery only. |
-| `chinese.jpg`, `rice.jpg` | Noodle bowl and fried rice respectively. Used for Chinese restaurant imagery; the rice photo is also a representative fried-rice match. |
-| `street-food.jpg`, `street-alt.jpg` | Similar samosa photographs. Restaurant imagery only. |
-| `seafood.jpg`, `seafood-alt.jpg` | Whole fish and prawns. Restaurant imagery only, since the menu includes prepared seafood dishes. |
-| `healthy.jpg` | Mixed salad bowl. Restaurant imagery only. |
-| `desserts.jpg`, `dessert-alt.jpg`, `dessert-ice.jpg` | Berry cake, chocolate cake and a sundae. Restaurant imagery only. |
+- The previous 18 JPEGs were broad stock images, including similar curry, rice and samosa photos. They remain in the repository for reference and are no longer used by the website.
+- New photos were selected from Wikimedia Commons and Pexels using each file's description and license. The selected images were viewed in a browser at card proportions. The source descriptions identify the dishes, although regional preparations differ. The coastal thali photo is a general vegetarian thali and the grilled chicken bowl is a Japanese-style bowl.
+- The hero retains the existing Unsplash image in WebP format. All served photos are resized WebP files. Menu thumbnails load lazily.
+- Restaurant cards and banners use separate cuisine pools. They rotate among relevant dish photos and can repeat across the 120 restaurants. They are not photographs of the actual venues.
+- Pizza, burgers and beverages are absent from the current dataset, so no unrelated photos are assigned to them.
 
-The six representative menu assignments are Hyderabadi Chicken Biryani, Mutton Biryani, Butter Chicken, Paneer Butter Masala, Rogan Josh and Egg Fried Rice. These are visual approximations and should be replaced with verified dish photos when available.
+## Remaining photography
 
-## Additional menu photographs needed
+Obtain licensed photographs of Paneer Tikka Salad and Sprouts Chaat to replace the two illustrations. A verified coastal vegetable thali photo would improve the current general thali match. Unique venue photos would be needed to distinguish every restaurant card.
 
-One distinct photograph for each base dish below would cover all 46 base names in the current dataset. Variant suffixes can share the corresponding base photo.
-
-- Breakfast and breads — Aloo Paratha, Chole Bhature, Idli Sambar, Masala Dosa, Medu Vada, Mysore Masala Dosa, Rava Upma.
-- Rice and meals — Egg Biryani, Jeera Rice, Lemon Rice, Millet Khichdi, Paneer Biryani, Veg Dum Biryani, Veg Thali (Coastal).
-- Curries and grills — Chettinad Chicken, Dal Makhani, Kadai Paneer, Paneer Tikka Salad, Grilled Chicken Bowl.
-- Seafood — Crab Masala, Fish Fry, Prawn Curry.
-- Chinese — Chilli Paneer, Kung Pao Chicken, Schezwan Fried Rice, Veg Hakka Noodles, Veg Manchurian.
-- Street food — Bhel Puri, Chicken Kathi Roll, Dabeli, Pani Puri, Pav Bhaji, Sprouts Chaat, Vada Pav.
-- Salads — Quinoa Salad.
-- Sweets — Chocolate Brownie, Fruit Custard, Gulab Jamun, Peanut Chikki, Rasmalai.
-
-Restaurant cards still share cuisine photos. For unique and accurate restaurant cards, obtain a licensed venue or signature-dish photo for each restaurant ID R001 through R120. The current photo pools cannot provide 120 distinct venue photos. Source and usage information for existing images is in `ASSET_CREDITS.md`.
+See [ASSET_CREDITS.md](ASSET_CREDITS.md) for per-image attribution, source and license links. The website also links to the public photo credits page.
