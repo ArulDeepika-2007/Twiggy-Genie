@@ -1,16 +1,25 @@
 # Twiggy Genie Round 2
 
-Local Python application using the unchanged files in `dataset/`. No external packages or API keys are required. Python 3.12 was used for testing.
+Python application using the unchanged files in `dataset/`. Python 3.12 was used for testing. Install the pinned dependencies before starting.
 
 ## Start
 
 From the project directory, run
 
 ```powershell
+python -m pip install -r requirements.txt
 python -B server.py
 ```
 
-The JSON API listens on `http://127.0.0.1:8000`. Stop it with Ctrl+C. Carts and orders are held in memory and reset on restart. Orders are simulated locally.
+The JSON API and MCP endpoint listen on port 8000 by default. Set `PORT` to use another port. Stop the service with Ctrl+C. Carts and orders are held in memory and reset on restart. Orders are simulated locally.
+
+## MCP
+
+The official Python MCP SDK v2 serves Streamable HTTP at `/mcp` on the same service as the REST API. The agent uses an SDK client connected in-process to the same MCP server and discovers tools before calling them.
+
+The registered tools are `search_restaurants`, `get_menu`, `create_cart`, `add_to_cart`, `view_cart`, and `place_order`. Orders require `confirmed: true`.
+
+For Render, install dependencies with `pip install -r requirements.txt` and start with `python server.py`. The service reads `PORT`. The SDK defaults to accepting localhost requests, so public-host deployment configuration remains necessary. Verify MCP connectivity at the deployed URL before relying on the remote endpoint.
 
 ## API
 
@@ -50,6 +59,6 @@ python -B -m unittest -v
 python -B eval_m6.py
 ```
 
-The unit suite exercises commerce operations and HTTP request handling using in-memory connections. M6 runs all 40 supplied intents through the agent and commerce flow, including confirmation and simulated ordering where applicable. It uses each city's mean restaurant coordinates as a synthetic delivery location. Clarifications and refusals are evaluated as terminal outcomes.
+The unit suite exercises commerce operations and HTTP request handling. `test_mcp.py` starts a local service and uses a real SDK client over Streamable HTTP to test discovery and tool calls, alongside REST and agent checks. M6 runs all 40 supplied intents through the agent and commerce flow, including confirmation and simulated ordering where applicable. It uses each city's mean restaurant coordinates as a synthetic delivery location. Clarifications and refusals are evaluated as terminal outcomes.
 
 The agent uses deterministic text rules and catalog matching. It does not call an external language model and may ask for clarification or offer an alternative for requests outside those rules.

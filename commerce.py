@@ -80,6 +80,11 @@ class Commerce:
         self.carts = {}
         self.orders = {}
 
+    def search_restaurants(self, city=None, cuisine=None):
+        return [r for r in self.restaurants.values()
+                if (city is None or r["city"].lower() == city.lower())
+                and (cuisine is None or r["cuisine"].lower() == cuisine.lower())]
+
     def get_menu(self, restaurant_id):
         if restaurant_id not in self.restaurants:
             raise CommerceError("Restaurant not found")

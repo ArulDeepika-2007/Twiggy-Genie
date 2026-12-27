@@ -1,14 +1,32 @@
 """Deterministic, local intent handling for the supplied commerce data."""
 import re
+import asyncio
+from mcp import Client
 from commerce import Commerce, CommerceError, allowed, delivery_eta, normalize_profile
+from mcp_service import build_mcp
+from mcp_gateway import ToolSession
 
 
 class Agent:
     def __init__(self, commerce: Commerce):
-        self.commerce = commerce
+        self.mcp = build_mcp(commerce)
         self.pending = {}
 
     def handle(self, text, profile, address=None, *, large_order_confirmed=False):
+        async def run():
+            async with Client(self.mcp) as client:
+                try:
+                    tools = ToolSession(client)
+                    await tools.discover()
+                    result = await self._handle(text, profile, address, large_order_confirmed, tools)
+                except CommerceError as exc:
+                    result = exc
+            if isinstance(result, CommerceError):
+                raise result
+            return result
+        return asyncio.run(run())
+
+    async def _handle(self, text, profile, address, large_order_confirmed, tools):
         query = text.lower().strip()
         profile = normalize_profile(profile)
         allergens = set(profile.get("allergens", []))
@@ -29,8 +47,9 @@ class Agent:
         if query in ("something nice", "anything", "surprise me"):
             return {"action": "clarify", "message": "What food or budget would you prefer?"}
         city = profile.get("city", "").lower()
-        restaurants = [r for r in self.commerce.restaurants.values()
-                       if r["city"].lower() == city and r["is_open"]]
+        catalog = (await tools.call("search_restaurants", city=city))["restaurants"]
+        restaurants = [r for r in catalog if r["is_open"]]
+        restaurant_map = {r["id"]: r for r in restaurants}
         if not restaurants:
             return {"action": "clarify", "message": "Which supported city are you in?"}
         if "order from" in query:
@@ -72,10 +91,12 @@ class Agent:
                     if word in query]
         candidates = []
         desserts = ("jamun", "rasmalai", "brownie", "custard", "kheer", "chikki", "ice cream", "halwa")
-        for dish in self.commerce.dishes.values():
+        menus = await asyncio.gather(*(tools.call("get_menu", restaurant_id=r["id"]) for r in restaurants))
+        dishes = [d for menu in menus for d in menu["menu"]]
+        for dish in dishes:
             if dish["restaurant_id"] not in ids or not allowed(dish, profile):
                 continue
-            restaurant = self.commerce.restaurants[dish["restaurant_id"]]
+            restaurant = restaurant_map[dish["restaurant_id"]]
             if "chinese" in requested and restaurant["cuisine"].lower() != "chinese":
                 continue
             if any(word in requested and word not in dish["name"].lower() for word in ("prawn", "crab")):
@@ -83,7 +104,7 @@ class Agent:
             if re.search(r"\beggs?\b", requested) and dish["veg_type"] != "egg":
                 continue
             if deadline:
-                restaurant = self.commerce.restaurants[dish["restaurant_id"]]
+                restaurant = restaurant_map[dish["restaurant_id"]]
                 if delivery_eta(restaurant, [dish], address)["eta_minutes"] > int(deadline.group(1)):
                     continue
             name = dish["name"].lower()
@@ -101,10 +122,10 @@ class Agent:
         substituted = False
         if not candidates and "biryani" in keywords and ("chicken" in keywords or "paneer" in keywords):
             protein = "chicken" if "chicken" in keywords else "paneer"
-            candidates = [d for d in self.commerce.dishes.values()
+            candidates = [d for d in dishes
                           if d["restaurant_id"] in ids and protein in d["name"].lower()
                           and allowed(d, profile)
-                          and (not deadline or delivery_eta(self.commerce.restaurants[d["restaurant_id"]],
+                          and (not deadline or delivery_eta(restaurant_map[d["restaurant_id"]],
                                [d], address)["eta_minutes"] <= int(deadline.group(1)))]
             substituted = bool(candidates)
         if not candidates:
@@ -123,23 +144,39 @@ class Agent:
         effective_profile = dict(profile)
         if budget is not None:
             effective_profile["budget"] = budget
-        cart = self.commerce.create_cart(effective_profile)
-        self.commerce.add_to_cart(cart, candidates[0]["id"], quantity)
-        self.pending[cart] = {"summary": self.commerce.summary(cart), "address": address}
+        cart = (await tools.call("create_cart", profile=effective_profile))["cart_id"]
+        await tools.call("add_to_cart", cart_id=cart, dish_id=candidates[0]["id"], quantity=quantity)
+        summary = await tools.call("view_cart", cart_id=cart)
+        self.pending[cart] = {"summary": summary, "address": address}
         message = ("The requested biryani is unavailable in your city. Please confirm this alternative before ordering."
                    if substituted else "Please confirm this order before it is placed.")
         return {"action": "confirm", "message": message,
-                "dish": candidates[0]["name"], "cart": self.commerce.summary(cart, address)}
+                "dish": candidates[0]["name"],
+                "cart": await tools.call("view_cart", cart_id=cart, address=address)}
 
     def confirm(self, cart_id, confirmed=False, address=None):
+        async def run():
+            async with Client(self.mcp) as client:
+                try:
+                    tools = ToolSession(client)
+                    await tools.discover()
+                    result = await self._confirm(cart_id, confirmed, address, tools)
+                except CommerceError as exc:
+                    result = exc
+            if isinstance(result, CommerceError):
+                raise result
+            return result
+        return asyncio.run(run())
+
+    async def _confirm(self, cart_id, confirmed, address, tools):
         if cart_id not in self.pending:
             raise CommerceError("No pending confirmation")
         proposal = self.pending[cart_id]
-        if self.commerce.summary(cart_id) != proposal["summary"]:
+        if await tools.call("view_cart", cart_id=cart_id) != proposal["summary"]:
             raise CommerceError("Cart changed. Please request a new proposal.")
         if address is not None and address != proposal["address"]:
             raise CommerceError("Delivery address changed. Please request a new proposal.")
         address = proposal["address"]
-        order = self.commerce.place_order(cart_id, confirmed=confirmed, address=address)
+        order = await tools.call("place_order", cart_id=cart_id, confirmed=confirmed, address=address)
         del self.pending[cart_id]
         return order
